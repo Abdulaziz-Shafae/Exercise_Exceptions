@@ -65,6 +65,8 @@ public class Exercise_Exceptions {
             System.out.print("enter the Radius: ");
             double radius = s.nextDouble();
 
+            zero(radius);
+
             System.out.println("the perimeter is = " + (2 * 3.14 * radius));
             System.out.println("the Area is = " + (3.14 * radius * radius));
 
@@ -73,7 +75,7 @@ public class Exercise_Exceptions {
             s.nextLine();
 
         } catch (Exception o1) {
-            System.out.println("Error # unKnown");
+            System.out.println(o1.getMessage());
         }
 
 
@@ -89,23 +91,23 @@ public class Exercise_Exceptions {
             System.out.print("enter the count of numbers: ");
             count = s.nextInt();
 
-            if(count<=0) System.out.println("enter number bigger than 0: ");
-            else {
-                for (int i = 1; i <= count; i++) {
-                    System.out.print("enter an integer: ");
-                    num = s.nextInt();
-                    sum += num;
-                }
-                double resultAvg = (double) (sum) / (count);
-                System.out.println("the average is: " + resultAvg);
+            zero(count);
+
+            for (int i = 1; i <= count; i++) {
+                System.out.print("enter an integer: ");
+                num = s.nextInt();
+                sum += num;
             }
+            double resultAvg = (double) (sum) / (count);
+            System.out.println("the average is: " + resultAvg);
+
 
         } catch (InputMismatchException o) {
             System.out.println("Error # enter number not a string");
             s.nextLine();
 
         } catch (Exception o1) {
-            System.out.println("Error # unKnown");
+            System.out.println(o1.getMessage());
         }
 
 
@@ -229,6 +231,9 @@ public class Exercise_Exceptions {
             System.out.print("enter the height: ");
             double height = s.nextDouble();
 
+            zero(width);
+            zero(height);
+
             System.out.println("the Area is " + width + " * " + height + " = " + (width* height) );
 
             System.out.println("the perimeter is 2 * (" +  width + " + " + height + ") = " + (2*(width+ height)) );
@@ -238,7 +243,7 @@ public class Exercise_Exceptions {
             s.nextLine();
 
         }catch ( Exception o1) {
-            System.out.println("Error # unKnown");
+            System.out.println(o1.getMessage());
 
         }
 
@@ -272,6 +277,8 @@ public class Exercise_Exceptions {
             System.out.print("enter the seconds: ");
             int seconds=s.nextInt();
 
+            zero(seconds);
+
             int h =(seconds/3600);
             int m = (seconds%3600)/60;
             int remS = (seconds%3600)%60;
@@ -280,7 +287,7 @@ public class Exercise_Exceptions {
             System.out.println("Error # enter number not a string");
             s.nextLine();
         }catch ( Exception o1) {
-            System.out.println("Error # unKnown");
+            System.out.println(o1.getMessage());
 
         }
 
@@ -288,9 +295,10 @@ public class Exercise_Exceptions {
         System.out.println("\n.....................................................");
         System.out.println("Answer 13");
 
-        int original=-678;
+        int original=0;
         int last;
         boolean equal= true;
+        boolean firstcheck= false;
 
         try {
             for (int i = 1 ; i<= 4 ; i++){
@@ -299,7 +307,9 @@ public class Exercise_Exceptions {
                 last=original;
                 original=s.nextInt();
 
-                if(original!=last ^ last == -678 ) equal=false;
+                if(original!=last && firstcheck) equal=false;
+
+                firstcheck=true;
             }
             answer13(equal);
 
@@ -501,14 +511,15 @@ public class Exercise_Exceptions {
     public static void answer18(){
         Scanner s = new Scanner(System.in);
 
-        System.out.print("enter a string: ");
-        String as=s.nextLine();
-        int asNum=0;
-        for(int i =0 ; i<as.length() ; i++){
-            if (as.charAt(i)=='a') asNum++;
-        }
-
         try {
+
+            System.out.print("enter a string: ");
+            String as=s.nextLine();
+            int asNum=0;
+            for(int i =0 ; i<as.length() ; i++){
+                if (as.charAt(i)=='a') asNum++;
+            }
+
             if (asNum == 0) {
                 throw new Exception("There is no A's in the String");
 
@@ -519,4 +530,16 @@ public class Exercise_Exceptions {
             System.out.println(o.getMessage());
         }
     }
+    public static void zero(int number) throws Exception {
+        if(number<=0){
+            throw new Exception("enter number bigger than 0");
+        }
+    }
+    public static void zero(double number) throws Exception {
+        if(number<=0){
+            throw new Exception("enter number bigger than 0");
+        }
+    }
+
+
 }
